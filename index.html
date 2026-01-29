@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Route Optimization - Real-Time Path Planning with Bio-Inspired Algorithms</title>
+
+    <!-- Leaflet CSS for interactive maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <meta name="description"
+        content="Real-time urban route optimization using bio-inspired algorithms. Visualize actual optimum paths on interactive maps with real geographic data.">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon" aria-hidden="true">🧫</span>
+                <span class="logo-text">BioOptima</span>
+            </div>
+            <ul class="nav-menu" role="menubar" aria-label="Navigation menu">
+                <li role="none"><a href="#hero" role="menuitem">Home</a></li>
+                <li role="none"><a href="#biomimicry" role="menuitem">Biomimicry</a></li>
+                <li role="none"><a href="#slime-intelligence" role="menuitem">Slime Mold</a></li>
+                <li role="none"><a href="#algorithms" role="menuitem">Algorithms</a></li>
+                <li role="none"><a href="#urban" role="menuitem">Urban Planning</a></li>
+                <li role="none"><a href="#space" role="menuitem">Space</a></li>
+                <li role="none"><a href="#simulation" role="menuitem">Simulation</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Learning From Slime Mold: Nature-Inspired Optimization</h1>
+            <p class="hero-subtitle">Discover how one of Earth's simplest organisms is revolutionizing urban planning
+                and space exploration through biomimetic algorithms</p>
+            <div class="hero-buttons">
+                <a href="#biomimicry" class="btn btn-primary">Explore the Science</a>
+                <a href="#urban" class="btn btn-secondary">Real-World Applications</a>
+            </div>
+            <div class="hero-visual">
+                <canvas id="heroCanvas"
+                    aria-label="Animated particle network visualization showing connections between nodes"
+                    role="img"></canvas>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- What Is Biomimicry Section -->
+    <section id="biomimicry" class="section">
+        <div class="container">
+            <h2 class="section-title">What Is Biomimicry?</h2>
+            <p class="section-subtitle">Nature has spent 3.8 billion years solving problems—why not learn from it?</p>
+
+            <div class="definition-card">
+                <div class="definition-icon">🌿</div>
+                <h3>Biomimicry Definition</h3>
+                <p>Biomimicry is the practice of looking to nature for inspiration to solve complex human problems. By
+                    studying biological systems, scientists and engineers develop innovative solutions that are often
+                    more efficient, sustainable, and adaptable than traditional approaches.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Efficiency</h4>
+                    <p>Nature's solutions are optimized through millions of years of evolution</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h4>Adaptability</h4>
+                    <p>Biological systems dynamically respond to changing environments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Sustainability</h4>
+                    <p>Nature-inspired designs minimize waste and energy consumption</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Optimization</h4>
+                    <p>Biological algorithms naturally find optimal solutions to complex problems</p>
+                </div>
+            </div>
+
+            <div class="comparison-box">
+                <h3>Traditional vs Nature-Inspired Algorithms</h3>
+                <div class="comparison-table">
+                    <div class="comparison-item">
+                        <span class="comparison-label">Traditional (Dijkstra/A*)</span>
+                        <span class="comparison-desc">Static, computationally expensive, struggles with dynamic
+                            changes</span>
+                    </div>
+                    <div class="comparison-item">
+                        <span class="comparison-label">Nature-Inspired (Slime Mold)</span>
+                        <span class="comparison-desc">Dynamic, self-organizing, efficient, adapts in real-time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slime Mold Intelligence Section -->
+    <section id="slime-intelligence" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Slime Mold Intelligence</h2>
+            <p class="section-subtitle">Physarum polycephalum: The brainless organism that can solve mazes</p>
+
+            <div class="split-content">
+                <div class="content-text">
+                    <h3>Meet Physarum polycephalum</h3>
+                    <p>Despite having no brain or nervous system, this single-celled organism exhibits remarkable
+                        intelligence:</p>
+
+                    <div class="ability-list">
+                        <div class="ability-item">
+                            <span class="ability-number">01</span>
+                            <div class="ability-content">
+                                <h4>Shortest Path Finding</h4>
+                                <p>When placed in a maze with food at both ends, slime mold finds the shortest path
+                                    between them more efficiently than many computer algorithms</p>
+                            </div>
+                        </div>
+                        <div class="ability-item">
+                            <span class="ability-number">02</span>
+                            <div class="ability-content">
+                                <h4>Dynamic Adaptation</h4>
+                                <p>If a path becomes blocked, the organism quickly reorganizes to find alternative
+                                    routes</p>
+                            </div>
+                        </div>
+                        <div class="ability-item">
+                            <span class="ability-number">03</span>
+                            <div class="ability-content">
+                                <h4>Resource Optimization</h4>
+                                <p>The network naturally prunes inefficient paths and reinforces successful ones</p>
+                            </div>
+                        </div>
+                        <div class="ability-item">
+                            <span class="ability-number">04</span>
+                            <div class="ability-content">
+                                <h4>Network Formation</h4>
+                                <p>Creates efficient transportation networks similar to human-designed systems</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-visual">
+                    <canvas id="slimeCanvas" width="500" height="400"
+                        aria-label="Interactive visualization showing slime mold network formation with food sources and connecting paths"
+                        role="img"></canvas>
+                    <div class="visual-caption">Interactive visualization of slime mold network formation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slime Mold Algorithms Section -->
+    <section id="algorithms" class="section">
+        <div class="container">
+            <h2 class="section-title">Slime Mold Algorithms</h2>
+            <p class="section-subtitle">Core concepts behind nature's optimization engine</p>
+
+            <div class="algorithm-concepts">
+                <div class="concept-card">
+                    <div class="concept-icon">🔗</div>
+                    <h3>Network Formation</h3>
+                    <p>Slime mold extends protoplasmic tubes toward food sources, creating a network that evolves over
+                        time. Multiple paths are explored initially, then optimized.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">💪</div>
+                    <h3>Feedback Reinforcement</h3>
+                    <p>Successful paths are reinforced with more protoplasmic flow, while unused paths gradually weaken
+                        and disappear.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">✂️</div>
+                    <h3>Adaptive Pruning</h3>
+                    <p>Inefficient paths are naturally eliminated, leaving only the most effective routes in the final
+                        network.</p>
+                </div>
+            </div>
+
+            <div class="algorithm-comparison">
+                <h3>Algorithm Comparison</h3>
+                <div class="comparison-grid">
+                    <div class="algo-card algo-slime">
+                        <h4>Slime Mold Algorithm</h4>
+                        <ul>
+                            <li>✓ Decentralized control</li>
+                            <li>✓ Self-organizing</li>
+                            <li>✓ Handles dynamic changes</li>
+                            <li>✓ Scalable to large networks</li>
+                            <li>✓ Energy efficient</li>
+                        </ul>
+                    </div>
+                    <div class="algo-card algo-traditional">
+                        <h4>Dijkstra / A* Algorithm</h4>
+                        <ul>
+                            <li>✗ Centralized computation</li>
+                            <li>✗ Requires complete graph knowledge</li>
+                            <li>✗ Static optimization</li>
+                            <li>✗ Computationally expensive</li>
+                            <li>✗ Limited adaptability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pseudocode-section">
+                <h3>Simplified Algorithm Flow</h3>
+                <div class="pseudocode">
+                    <pre>1. Initialize network with random connections
+2. For each food source:
+   a. Extend tubes toward source
+   b. Measure flow rate
+3. Reinforce high-flow paths
+4. Weaken low-flow paths
+5. Remove paths below threshold
+6. Repeat until convergence</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urban Planning Section -->
+    <section id="urban" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Urban Planning Optimization</h2>
+            <p class="section-subtitle">Nature's solution for efficient transportation networks</p>
+
+            <div class="case-study">
+                <h3>Case Study: Tokyo Railway Network</h3>
+                <div class="case-study-content">
+                    <div class="case-study-text">
+                        <p>In a famous experiment, researchers placed oat flakes (representing cities) in a pattern
+                            matching Tokyo's major population centers. Slime mold was introduced and allowed to grow.
+                        </p>
+                        <p><strong>The Result:</strong> The resulting network closely matched Tokyo's actual railway
+                            system, including key transport hubs and efficient routing between major areas.</p>
+                        <div class="key-insight">
+                            <span class="insight-icon">💡</span>
+                            <p>Slime mold found nearly optimal solutions without any central planning—just through local
+                                interactions and feedback.</p>
+                        </div>
+                    </div>
+                    <div class="case-study-visual">
+                        <canvas id="tokyoCanvas" width="500" height="400"
+                            aria-label="Comparison diagram showing slime mold network overlaid on Tokyo railway system"
+                            role="img"></canvas>
+                        <div class="visual-caption">Slime mold vs Tokyo railway network comparison</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="applications-grid">
+                <div class="app-card">
+                    <div class="app-icon">🚇</div>
+                    <h4>Traffic Flow Optimization</h4>
+                    <p>Dynamic routing systems that adapt to congestion in real-time</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🚌</div>
+                    <h4>Public Transport Networks</h4>
+                    <p>Optimal bus and subway route planning for maximum coverage</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏙️</div>
+                    <h4>Smart Cities</h4>
+                    <p>Self-organizing infrastructure for efficient resource distribution</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🚦</div>
+                    <h4>Traffic Signal Control</h4>
+                    <p>Adaptive signal timing based on real-time flow patterns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Exploration Section -->
+    <section id="space" class="section">
+        <div class="container">
+            <h2 class="section-title">Space Exploration & Pathfinding</h2>
+            <p class="section-subtitle">Applying slime mold logic to the final frontier</p>
+
+            <div class="space-applications">
+                <div class="space-card">
+                    <div class="space-icon">🚀</div>
+                    <h3>Rover Navigation on Mars</h3>
+                    <p>Autonomous rovers use biomimetic algorithms to navigate unknown terrain, avoid obstacles, and
+                        find efficient paths between exploration targets. Like slime mold, they can adapt routes when
+                        obstacles appear.</p>
+                    <ul class="space-features">
+                        <li>Dynamic obstacle avoidance</li>
+                        <li>Energy-efficient path planning</li>
+                        <li>Real-time route adaptation</li>
+                    </ul>
+                </div>
+                <div class="space-card">
+                    <div class="space-icon">🛰️</div>
+                    <h3>Autonomous Spacecraft Routing</h3>
+                    <p>Spacecraft can use swarm intelligence to coordinate missions, share information, and optimize
+                        trajectories without constant communication with Earth.</p>
+                    <ul class="space-features">
+                        <li>Swarm coordination</li>
+                        <li>Distributed decision making</li>
+                        <li>Resilient to communication loss</li>
+                    </ul>
+                </div>
+                <div class="space-card">
+                    <div class="space-icon">⛽</div>
+                    <h3>Low-Fuel Trajectory Optimization</h3>
+                    <p>Slime mold's efficiency in resource distribution inspires algorithms that minimize fuel
+                        consumption while maximizing mission objectives.</p>
+                    <ul class="space-features">
+                        <li>Fuel-efficient transfers</li>
+                        <li>Multi-objective optimization</li>
+                        <li>Adaptive mission planning</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="space-focus">
+                <h3>Key Advantages for Space Missions</h3>
+                <div class="focus-grid">
+                    <div class="focus-item">
+                        <span class="focus-icon">🧭</span>
+                        <h4>Dynamic Obstacle Handling</h4>
+                        <p>Algorithms that continuously adapt to changing conditions and unexpected obstacles</p>
+                    </div>
+                    <div class="focus-item">
+                        <span class="focus-icon">🗺️</span>
+                        <h4>Unknown Terrain Exploration</h4>
+                        <p>Efficiently map and explore new environments with minimal prior knowledge</p>
+                    </div>
+                    <div class="focus-item">
+                        <span class="focus-icon">🔋</span>
+                        <h4>Resource Optimization</h4>
+                        <p>Maximize mission success with limited power and computational resources</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulation Section -->
+    <!-- Urban Route Optimization Section -->
+    <section id="simulation" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Real-Time Urban Route Optimization</h2>
+            <p class="section-subtitle">Visualize actual optimum paths using real geographic data and routing APIs</p>
+
+            <div class="simulation-container">
+                <!-- Interactive Map -->
+                <div class="simulation-canvas-wrapper">
+                    <div id="urbanMap" style="width: 100%; height: 500px;"
+                        aria-label="Interactive map showing optimized routes between locations" role="application">
+                    </div>
+                </div>
+
+                <!-- Map Controls -->
+                <div class="simulation-controls" role="region" aria-label="Route configuration controls">
+                    <div class="control-group">
+                        <label for="citySelect">City:</label>
+                        <select id="citySelect" aria-label="Select city for route optimization">
+                            <option value="tokyo">Tokyo, Japan</option>
+                            <option value="newyork">New York, USA</option>
+                            <option value="london">London, UK</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Key Locations:</label>
+                        <div id="locationList" class="location-chips">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="routeType">Route Type:</label>
+                        <select id="routeType" aria-label="Select route type">
+                            <option value="car">Driving</option>
+                            <option value="foot">Walking</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="calculateRouteBtn" class="btn btn-primary">Calculate Optimum Route</button>
+                        <button id="clearMapBtn" class="btn btn-secondary">Clear Routes</button>
+                    </div>
+
+                    <div class="simulation-stats" role="status" aria-live="polite">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Distance:</span>
+                            <span id="totalDistance">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Est. Time:</span>
+                            <span id="totalTime">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Locations:</span>
+                            <span id="locationCount">0</span>
+                        </div>
+                    </div>
+
+                    <div id="loadingIndicator" class="loading-indicator" style="display:none;">
+                        <div class="spinner"></div>
+                        <span>Calculating routes...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulation-explanation">
+                <h3>How It Works</h3>
+                <ol>
+                    <li><strong>Real Data:</strong> Uses OpenStreetMap and OSRM for actual road networks</li>
+                    <li><strong>Route Calculation:</strong> Fetches optimum paths via routing API</li>
+                    <li><strong>Network Optimization:</strong> Applies traveling salesman approximation</li>
+                    <li><strong>Visualization:</strong> Routes shown with thickness based on importance</li>
+                    <li><strong>Metrics:</strong> Real distance and time estimates</li>
+                </ol>
+                <p class="note"><strong>Note:</strong> All routes use real geographic data - not simulated!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Scope Section -->
+    <section id="future" class="section">
+        <div class="container">
+            <h2 class="section-title">Future Scope</h2>
+            <p class="section-subtitle">Where biomimicry is heading next</p>
+
+            <div class="future-grid">
+                <div class="future-card">
+                    <div class="future-icon">🤖</div>
+                    <h3>AI + Biomimicry</h3>
+                    <p>Combining machine learning with biological principles to create hybrid systems that learn and
+                        adapt like living organisms while leveraging computational power.</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">🔧</div>
+                    <h3>Self-Healing Infrastructure</h3>
+                    <p>Smart materials and systems that can detect damage and autonomously repair themselves, inspired
+                        by biological regeneration processes.</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-icon">🌌</div>
+                    <h3>Autonomous Space Colonies</h3>
+                    <p>Self-organizing systems for managing life support, resource distribution, and infrastructure in
+                        off-world settlements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Conclusion</h2>
+
+            <div class="conclusion-content">
+                <div class="key-takeaways">
+                    <h3>Key Takeaways</h3>
+                    <ul>
+                        <li>🧫 Slime mold demonstrates remarkable problem-solving capabilities despite lacking a brain
+                        </li>
+                        <li>🌐 Its network formation algorithms are more efficient than many traditional approaches</li>
+                        <li>🏙️ Applications range from urban planning to space exploration</li>
+                        <li>🔄 Dynamic, self-organizing systems are the future of optimization</li>
+                        <li>🌍 Biomimicry offers sustainable solutions to complex engineering problems</li>
+                    </ul>
+                </div>
+
+                <div class="why-matters">
+                    <h3>Why Slime Mold Matters</h3>
+                    <p>Slime mold represents a paradigm shift in how we approach optimization. Instead of relying on
+                        centralized, computationally expensive algorithms, we can design systems that self-organize,
+                        adapt dynamically, and find optimal solutions through simple local interactions.</p>
+                    <p>This approach is especially valuable for applications where:</p>
+                    <ul>
+                        <li>Conditions change rapidly</li>
+                        <li>Computational resources are limited</li>
+                        <li>Resilience and adaptability are crucial</li>
+                        <li>Energy efficiency is a priority</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BioOptima</h4>
+                    <p>Exploring nature's solutions to human challenges</p>
+                </div>
+                <div class="footer-section">
+                    <h4>References</h4>
+                    <ul>
+                        <li>Tero et al., "Rules for Biologically Inspired Adaptive Network Design"</li>
+                        <li>Nakagaki et al., "Maze-solving by an amoeboid organism"</li>
+                        <li>Adamatzky, "Slime Mold Computations"</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Project Info</h4>
+                    <p>Educational project demonstrating biomimicry concepts</p>
+                    <p>Created for hackathon/academic use</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BioOptima Educational Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS for interactive maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
